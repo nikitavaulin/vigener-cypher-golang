@@ -3,8 +3,12 @@ package vigener_cypher
 type Alphabet string
 
 const (
-	RU Alphabet = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя"
-	EN Alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+	RUud Alphabet = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя"
+	RUu  Alphabet = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ"
+	RUd  Alphabet = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя"
+	ENud Alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+	ENu  Alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+	ENd  Alphabet = "abcdefghijklmnopqrstuvwxyz"
 )
 
 type CharacterConverter struct {

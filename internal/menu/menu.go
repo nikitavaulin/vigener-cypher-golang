@@ -1,7 +1,9 @@
 package menu
 
 import (
+	"bufio"
 	"fmt"
+	"os"
 	"slices"
 
 	"github.com/nikitavaulin/vigener-cypher-golang/internal/vigener_cypher"
@@ -10,13 +12,17 @@ import (
 type VigenerMode string
 
 const (
-	line        string      = "====================================="
-	EncodeMode  VigenerMode = "encode"
-	DecodeMode  VigenerMode = "decode"
-	RuAlphabet  string      = "ru"
-	EngAlphabet string      = "en"
-	NextChoice  int         = 1
-	ExitChoice  int         = 0
+	line              string      = "====================================="
+	EncodeMode        VigenerMode = "encode"
+	DecodeMode        VigenerMode = "decode"
+	RuAlphabetUpDown  string      = "1"
+	RuAlphabetUp      string      = "2"
+	RuAlphabetDown    string      = "3"
+	EngAlphabetUpDown string      = "4"
+	EngAlphabetUp     string      = "5"
+	EngAlphabetDown   string      = "6"
+	NextChoice        int         = 1
+	ExitChoice        int         = 0
 )
 
 func PrintWelcomeMenu() {
@@ -40,8 +46,12 @@ func PrintChooseContinueOrExit() {
 
 func PrintChooseAlphabet() {
 	fmt.Println("\nВыберете алфавит сообщения:")
-	fmt.Printf("1. Русский - '%s'\n", RuAlphabet)
-	fmt.Printf("2. Английский - '%s'\n", EngAlphabet)
+	fmt.Printf("1. Русский (верхний + нижний регистр)\n")
+	fmt.Printf("2. Русский (верхний регистр)\n")
+	fmt.Printf("3. Русский (нижний регистр)\n")
+	fmt.Printf("4. Английский (верхний + нижний регистр)\n")
+	fmt.Printf("5. Английский (верхний регистр)\n")
+	fmt.Printf("6. Английский (нижний регистр)\n")
 	fmt.Print("\n>>> ")
 }
 
@@ -107,14 +117,22 @@ func GetSecretKey(alphabet vigener_cypher.Alphabet) string {
 }
 
 func GetAlphabetChoice() vigener_cypher.Alphabet {
-	alphabet := GetStringInput(PrintChooseAlphabet, RuAlphabet, EngAlphabet)
+	alphabet := GetStringInput(PrintChooseAlphabet, RuAlphabetUpDown, RuAlphabetUp, RuAlphabetDown, EngAlphabetUpDown, EngAlphabetUp, EngAlphabetDown)
 	switch alphabet {
-	case RuAlphabet:
-		return vigener_cypher.RU
-	case EngAlphabet:
-		return vigener_cypher.EN
+	case RuAlphabetUpDown:
+		return vigener_cypher.RUud
+	case RuAlphabetUp:
+		return vigener_cypher.RUu
+	case RuAlphabetDown:
+		return vigener_cypher.RUd
+	case EngAlphabetUpDown:
+		return vigener_cypher.ENud
+	case EngAlphabetUp:
+		return vigener_cypher.ENu
+	case EngAlphabetDown:
+		return vigener_cypher.ENd
 	}
-	return vigener_cypher.RU
+	return vigener_cypher.RUu
 }
 
 func GetGammaGenerationWayChoice() vigener_cypher.GammaGenerationWay {
@@ -136,25 +154,22 @@ func GetModeChoice() VigenerMode {
 }
 
 func GetStringInput(printMsg func(), validStrings ...string) string {
-	isValid := false
-	var inputStr string
+	scanner := bufio.NewScanner(os.Stdin)
 
-	for !isValid {
+	for {
 		printMsg()
 
-		_, err := fmt.Scan(&inputStr)
-		if err != nil {
-			fmt.Printf("\nОшибка чтения строки: %v\n", err)
+		if !scanner.Scan() {
+			fmt.Println("\nОшибка чтения строки")
 			continue
 		}
 
+		inputStr := scanner.Text()
 		if len(validStrings) != 0 && !slices.Contains(validStrings, inputStr) {
-			fmt.Printf("\nОшибка: введенное значение отсутствует в ожидаемых. Ожидалось: %v, Получено: %v\n", validStrings, inputStr)
+			fmt.Printf("\nОшибка: ожидалось %v, получено: %v\n", validStrings, inputStr)
 			continue
 		}
 
-		isValid = true
+		return inputStr
 	}
-
-	return inputStr
 }
