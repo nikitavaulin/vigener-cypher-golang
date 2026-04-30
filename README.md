@@ -2,7 +2,7 @@
 A software implementation of the Vigenere cipher with three keystream generation methods
 
 ## Launch
-```go
+```bash
 cd vigener-cypher-golang
 go mod tidy
 go run cmd/main.go
