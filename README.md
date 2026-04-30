@@ -1,4 +1,4 @@
-# Visiner cipher
+# Viginere cipher
 A software implementation of the Vigenere cipher with three keystream generation methods
 
 ## Launch
